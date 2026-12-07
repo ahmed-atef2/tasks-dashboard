@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b1a">
+<title>لوحة مهامي</title>
+<style>
+@font-face{font-family:x;src:local("Segoe UI")}
+:root{--bg:#0b0b1a;--card:#15152b;--line:#262648;--txt:#f4f4ff;--mut:#9a9ac4}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:40px}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 14s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:300px;height:300px;background:#7c3aed;top:-80px;right:-60px}
+.bg i:nth-child(2){width:260px;height:260px;background:#06b6d4;bottom:10%;left:-90px;animation-delay:-5s}
+.bg i:nth-child(3){width:220px;height:220px;background:#ec4899;top:45%;right:-80px;animation-delay:-9s;opacity:.2}
+@keyframes float{to{transform:translate(30px,40px) scale(1.15)}}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:20px;animation:rise .7s both}
+.logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:grid;place-items:center;font-size:30px;box-shadow:0 8px 30px #7c3aed66;animation:wob 4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-8deg) scale(1.06)}}
+h1{font-size:26px;font-weight:800;background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:14px;margin-top:3px}
+.stamp{display:inline-flex;align-items:center;gap:7px;margin-top:8px;background:#ffffff10;border:1px solid var(--line);padding:5px 12px;border-radius:99px;font-size:12.5px;color:#d6d6f5}
+.stamp b{width:8px;height:8px;border-radius:50%;background:#2dd4a7;animation:pulse 1.8s infinite}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.s{background:linear-gradient(160deg,#1b1b38,#12122a);border:1px solid var(--line);border-radius:20px;padding:14px 8px;text-align:center;animation:rise .7s both;transition:transform .25s}
+.s:active,.s:hover{transform:translateY(-4px) scale(1.03)}
+.s .e{font-size:20px}.s .n{font-size:30px;font-weight:800;line-height:1.1;margin:4px 0}.s .l{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{position:relative;background:linear-gradient(160deg,#1a1a36,#13132b);border:1px solid var(--line);border-radius:26px;padding:18px;overflow:hidden;opacity:0;animation:rise .7s forwards;transition:transform .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.card::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--c);opacity:.12;filter:blur(30px);top:-60px;left:-40px}
+.card:hover,.card:active{transform:translateY(-5px);box-shadow:0 14px 40px color-mix(in srgb,var(--c) 30%,transparent)}
+.card.running,.card.watching{animation:rise .7s forwards,glow 3.2s ease-in-out 1s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 0 28px color-mix(in srgb,var(--c) 28%,transparent)}}
+.top{display:flex;align-items:center;gap:12px}
+.ic{width:54px;height:54px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--c) 22%,transparent);position:relative}
+.running .ic::after,.watching .ic::after,.waiting .ic::after{content:"";position:absolute;inset:-4px;border-radius:21px;border:2px solid var(--c);animation:ring 2.4s infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.ic span{display:inline-block}
+.running .ic span{animation:bob 2.2s ease-in-out infinite}
+.watching .ic span{animation:look 3s ease-in-out infinite}
+.waiting .ic span{animation:wob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes look{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.t{font-size:17px;font-weight:700;flex:1;line-height:1.35}
+.chip{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.chip i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+.chip.running{background:#2dd4a722;color:#2dd4a7}.chip.watching{background:#60a5fa22;color:#7dbcff}
+.chip.waiting{background:#fbbf2422;color:#fbbf24}.chip.done{background:#a78bfa22;color:#c4b5fd}
+.chip.done i{animation:none}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
+.d{margin:14px 0 12px;color:#cfcfee;font-size:15px;line-height:1.7}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:12.5px}
+.ring{width:46px;height:46px;flex:none}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .bgc{stroke:#ffffff14}.ring .fg{stroke:var(--c);transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring text{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle}
+.spark{width:96px;height:32px}.spark path{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2s .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rf{position:fixed;bottom:18px;left:18px;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-size:24px;box-shadow:0 8px 24px #7c3aed77;cursor:pointer;transition:transform .3s}
+.rf:active{transform:scale(.88)}.rf.spin{transform:rotate(360deg)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.s .n{font-size:40px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="wrap">
+<header>
+ <div class="logo" id="logo"></div>
+ <div><h1>لوحة مهامي</h1><div class="sub" id="date"></div><div class="stamp"><b></b><span id="stamp"></span></div></div>
+</header>
+<section class="sum" id="sum"></section>
+<main class="grid" id="grid"></main>
+</div>
+<button class="rf" id="rf" aria-label="تحديث"></button>
+<script>
+const P={
+book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M9 8h7M9 12h5"/>',
+wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+snow:'<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/><path d="m9 3.5 3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/>',
+blade:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3l1.5 4M21 12l-4 1.5M12 21l-1.5-4M3 12l4-1.5M18.4 5.6l-3 3M5.6 18.4l3-3"/>',
+form:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M19 5l1.5 1.5"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>',list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M9 17h6"/><circle cx="12" cy="3" r="1"/>',
+refresh:'<path d="M20 11a8 8 0 0 0-14.5-4M4 13a8 8 0 0 0 14.5 4M5 3v4h4M19 21v-4h-4"/>',pin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const I=(n,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const AR="٠١٢٣٤٥٦٧٨٩",ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const ST={running:["شغال"],watching:["بيتابع"],waiting:["مستني ردك"],done:["خلص"]};
+function spark(seed){let p="M0 22",x=0;for(let i=1;i<=8;i++){x=i*12;const y=8+((seed*7+i*13)%17);p+=` L${x} ${y}`}return p}
+function counter(el,to){const t0=performance.now();(function f(t){const k=location.search.includes("shot")?1:Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=ar(Math.round(to*e));if(k<1)requestAnimationFrame(f)})(t0)}
+async function load(){
+ const r=await fetch("data.json?"+Date.now());const D=await r.json();
+ const d=new Date(D.updated);
+ document.getElementById("date").textContent=d.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"});
+ document.getElementById("stamp").textContent="آخر تحديث: "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"});
+ const c=k=>D.tasks.filter(t=>t.status===k).length;
+ const S=[["bolt","شغال",c("running"),"#2dd4a7"],["eye","بيتابع",c("watching"),"#7dbcff"],["chat","مستني ردك",c("waiting"),"#fbbf24"],["list","كل المهام",D.tasks.length,"#c4b5fd"]];
+ const sum=document.getElementById("sum");sum.innerHTML="";
+ S.forEach((s,i)=>{const e=document.createElement("div");e.className="s";e.style.animationDelay=i*.08+"s";e.innerHTML=`<div class="e" style="color:${s[3]}">${I(s[0],24)}</div><div class="n" style="color:${s[3]}">٠</div><div class="l">${s[1]}</div>`;sum.appendChild(e);counter(e.querySelector(".n"),s[2])});
+ const g=document.getElementById("grid");g.innerHTML="";
+ D.tasks.forEach((t,i)=>{
+  const e=document.createElement("article");e.className="card "+t.status;e.style.setProperty("--c",t.color);e.style.animationDelay=(.25+i*.08)+"s";
+  let vis="";
+  if(t.deadline){const days=Math.max(0,Math.ceil((new Date(t.deadline+"T00:00:00+02:00")-new Date())/864e5)),tot=30,C=2*Math.PI*19,off=C*(1-Math.min(1,days/tot));vis=`<svg class="ring" viewBox="0 0 46 46"><circle class="bgc" cx="23" cy="23" r="19"/><circle class="fg" cx="23" cy="23" r="19" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${off}" transform="rotate(-90 23 23)"/><text x="23" y="27">${ar(days)} يوم</text></svg>`}
+  else vis=`<svg class="spark" viewBox="0 0 96 32"><path d="${spark(t.id)}"/></svg>`;
+  e.innerHTML=`<div class="top"><div class="ic"><span style="color:${t.color}">${I(t.icon,28)}</span></div><div class="t">${t.title}</div><span class="chip ${t.status}"><i></i>${ST[t.status][0]}</span></div><p class="d">${t.desc}</p><div class="foot"><span>${I("pin",14)} ${t.last}</span>${vis}</div>`;
+  g.appendChild(e);
+  const fg=e.querySelector(".fg");if(fg)setTimeout(()=>fg.style.strokeDashoffset=fg.dataset.off,500+i*80);
+ });
+}
+const b=document.getElementById("rf");b.onclick=()=>{b.classList.add("spin");load();setTimeout(()=>b.classList.remove("spin"),400)};
+document.getElementById("logo").innerHTML=I("bot",30);document.getElementById("rf").innerHTML=I("refresh",24);
+if(location.search.includes("shot")){const s=document.createElement("style");s.textContent="*{animation-delay:0s!important;animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:0s!important}";document.head.appendChild(s)}
+load();
+</script>
+</body>
+</html>
