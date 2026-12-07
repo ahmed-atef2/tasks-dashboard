@@ -1,0 +1,78 @@
+{
+ "updated": "2026-12-07T09:35:00+02:00",
+ "tasks": [
+  {
+   "id": 1,
+   "icon": "book",
+   "color": "#2dd4a7",
+   "title": "حديث صحيح البخاري",
+   "desc": "كل يوم ٨:٣٠ الصبح، بالترتيب، مع شرح صوتي للراجحي والصابوني.",
+   "status": "running",
+   "last": "النهارده ٨:٣٠ ص"
+  },
+  {
+   "id": 2,
+   "icon": "wallet",
+   "color": "#fbbf24",
+   "title": "الميزانية",
+   "desc": "تسجيل كل مصروف أنت أو أهلك تبعتوه، وحساب الإجمالي والمتبقي.",
+   "status": "running",
+   "last": "النهارده الصبح"
+  },
+  {
+   "id": 3,
+   "icon": "briefcase",
+   "color": "#60a5fa",
+   "title": "وظايف DMC-CURVE",
+   "desc": "متابعة أي وظيفة بخبرة ٥ سنين أو أقل.",
+   "status": "watching",
+   "last": "آخر فحص النهارده"
+  },
+  {
+   "id": 4,
+   "icon": "ruler",
+   "color": "#a78bfa",
+   "title": "وظايف Gleeds",
+   "desc": "نفس النطاق.",
+   "status": "watching",
+   "last": "آخر فحص النهارده"
+  },
+  {
+   "id": 5,
+   "icon": "snow",
+   "color": "#22d3ee",
+   "title": "سعر تكييف Midea MSCT18CRDN",
+   "desc": "تنبيه لما ينزل تحت السعر المتفق عليه.",
+   "status": "watching",
+   "last": "آخر فحص النهارده"
+  },
+  {
+   "id": 6,
+   "icon": "blade",
+   "color": "#fb923c",
+   "title": "قطاعة Hvar 800W",
+   "desc": "تنبيه أول ما ترجع للمخزون وأول ما سعرها ينزل.",
+   "status": "watching",
+   "last": "آخر فحص النهارده"
+  },
+  {
+   "id": 7,
+   "icon": "form",
+   "color": "#f472b6",
+   "title": "استبيان مجهول",
+   "desc": "أي إجابة جديدة تروح لصاحبه.",
+   "status": "running",
+   "last": "شغال بشكل مستمر"
+  },
+  {
+   "id": 8,
+   "icon": "clock",
+   "color": "#f87171",
+   "title": "تجديد استضافة بوت الميزانية",
+   "desc": "تذكير قبل ٢٠ ديسمبر.",
+   "status": "waiting",
+   "last": "التذكير قبل ٢٠ ديسمبر",
+   "deadline": "2026-12-20"
+  }
+ ]
+}
