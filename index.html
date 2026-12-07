@@ -113,7 +113,7 @@ async function load(){
   let vis="";
   if(t.deadline){const days=Math.max(0,Math.ceil((new Date(t.deadline+"T00:00:00+02:00")-new Date())/864e5)),tot=30,C=2*Math.PI*19,off=C*(1-Math.min(1,days/tot));vis=`<svg class="ring" viewBox="0 0 46 46"><circle class="bgc" cx="23" cy="23" r="19"/><circle class="fg" cx="23" cy="23" r="19" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${off}" transform="rotate(-90 23 23)"/><text x="23" y="27">${ar(days)} يوم</text></svg>`}
   else vis=`<svg class="spark" viewBox="0 0 96 32"><path d="${spark(t.id)}"/></svg>`;
-  e.innerHTML=`<div class="top"><div class="ic"><span style="color:${t.color}">${I(t.icon,28)}</span></div><div class="t">${t.title}</div><span class="chip ${t.status}"><i></i>${ST[t.status][0]}</span></div><p class="d">${t.desc}</p><div class="foot"><span>${I("pin",14)} ${t.last}</span>${vis}</div>`;
+  e.innerHTML=`<div class="top"><div class="ic"><span style="color:${t.color}">${I(t.icon,28)}</span></div><div class="t">${t.title}</div><span class="chip ${t.status}"><i></i>${ST[t.status][0]}</span></div><p class="d">${t.desc}</p><div class="foot"><span>${t.last?I("pin",14)+" "+t.last:""}</span>${vis}</div>`;
   g.appendChild(e);
   const fg=e.querySelector(".fg");if(fg)setTimeout(()=>fg.style.strokeDashoffset=fg.dataset.off,500+i*80);
  });
